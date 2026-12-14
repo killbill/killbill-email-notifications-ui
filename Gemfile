@@ -28,9 +28,8 @@ gem 'json', '~> 2.21'
 # your gem to rubygems.org.
 gem 'rails', '~> 7.2'
 
-# This fix is temporary until the next release of the gem
-# See https://stackoverflow.com/questions/79360526/uninitialized-constant-activesupportloggerthreadsafelevellogger-nameerror
-gem 'concurrent-ruby', '1.3.4'
+# concurrent-ruby < 1.3.7 has CVE-2026-54904/54905/54906 (killbill-admin-ui-standalone#145)
+gem 'concurrent-ruby', '>= 1.3.7'
 
 group :development do
   gem 'gem-release'
